@@ -1,719 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mahendra Gaur | Computational Biologist</title>
-  <meta name="description" content="Mahendra Gaur: genomics, multi-omics and computational drug discovery.">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f7f9fb;
-      --fg: #14233b;
-      --mu: #4b5b74;
-      --ac: #0b6e75;
-      --al: #dce6ec;
-      --card: #ffffff;
-      --nav-bg: rgba(247, 249, 251, 0.92);
-      --shadow: 0 8px 24px rgba(20, 35, 59, 0.07);
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0e1a2b;
-        --fg: #e8eef5;
-        --mu: #a9b8cc;
-        --ac: #5fc4c0;
-        --al: #24364f;
-        --card: #14233a;
-        --nav-bg: rgba(14, 26, 43, 0.92);
-        --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0e1a2b;
-      --fg: #e8eef5;
-      --mu: #a9b8cc;
-      --ac: #5fc4c0;
-      --al: #24364f;
-      --card: #14233a;
-      --nav-bg: rgba(14, 26, 43, 0.92);
-      --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 1.07rem/1.65 'Source Sans 3', sans-serif;
-      overflow-x: hidden;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    /* Reading progress bar */
-    #progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: var(--ac);
-      z-index: 100;
-      transition: width 0.08s linear;
-    }
-
-    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.15; }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.1rem); margin: 0; }
-    h2 { font-size: clamp(1.65rem, 3.2vw, 2.05rem); margin: 0 0 1.2rem; }
-    h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
-    a { color: var(--ac); }
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--ac);
-      outline-offset: 2px;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      background: var(--nav-bg);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--al);
-      z-index: 20;
-    }
-    .nav-inner {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.75rem 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem 1.2rem;
-    }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.1rem;
-      align-items: center;
-    }
-    nav a {
-      text-decoration: none;
-      color: var(--fg);
-      padding: 0.2rem 0;
-      border-bottom: 2px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    nav a.active,
-    nav a:hover {
-      color: var(--ac);
-      border-bottom-color: var(--ac);
-    }
-    nav .brand { font-weight: 700; border-bottom: none; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--fg);
-      border: 1px solid var(--al);
-      border-radius: 6px;
-      padding: 0.3rem 0.65rem;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .theme-btn:hover { border-color: var(--ac); }
-
-    section, footer {
-      max-width: 62rem;
-      margin: auto;
-      padding: 0.9rem 1.25rem;
-    }
-    section { padding-top: 3.5rem; padding-bottom: 1.25rem; }
-
-    /* Side-by-side hero grid with no empty side gap */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(11.5rem, 14rem);
-      gap: 2rem 2.5rem;
-      align-items: center;
-      position: relative;
-      isolation: isolate;
-      padding-top: 3.6rem;
-      padding-bottom: 2.6rem;
-    }
-    .hero-copy { min-width: 0; }
-    .hero-media { display: flex; justify-content: center; }
-    .photo {
-      width: 14rem;
-      height: 14rem;
-      border-radius: 50%;
-      background: var(--al);
-      display: grid;
-      place-items: center;
-      font: 600 3.5rem Fraunces, serif;
-      overflow: hidden;
-      position: relative;
-      border: 3px solid var(--card);
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-    }
-    .photo img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    .btn {
-      display: inline-block;
-      border: 2px solid var(--ac);
-      border-radius: 6px;
-      padding: 0.45rem 1rem;
-      margin: 0 0.5rem 0.5rem 0;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .fill { background: var(--ac); color: var(--bg); }
-
-    .bar {
-      display: flex;
-      height: 14px;
-      border-radius: 7px;
-      overflow: hidden;
-      gap: 2px;
-      margin: 1rem 0 0.4rem;
-    }
-    .bar i { background: var(--ac); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      gap: 1.25rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--al);
-      border-radius: 10px;
-      padding: 1.15rem;
-      text-decoration: none;
-      color: var(--fg);
-      display: block;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: var(--ac);
-      box-shadow: var(--shadow);
-    }
-    .card p { margin: 0.35rem 0 0; color: var(--mu); font-size: 0.98rem; }
-
-    .tl { border-left: 2px solid var(--ac); padding-left: 1.2rem; }
-    .tl article { margin-bottom: 1.5rem; }
-    .mu { color: var(--mu); margin: 0.2rem 0; }
-    li { margin-bottom: 0.8rem; }
-    
-    /* Add here (before @media queries) */
-    #about > p {
-      text-align: justify;
-      text-justify: inter-word;
-    }
-
-    /* Gentle reveal effects */
-    .reveal {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    #to-top {
-      position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      background: var(--ac);
-      color: var(--bg);
-      border: none;
-      border-radius: 999px;
-      width: 2.6rem;
-      height: 2.6rem;
-      font-size: 1.15rem;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      box-shadow: var(--shadow);
-      z-index: 30;
-    }
-    #to-top.show { opacity: 1; pointer-events: auto; }
-    #to-top:hover { transform: translateY(-2px); }
-
-    footer {
-      border-top: 1px solid var(--al);
-      margin-top: 3rem;
-      padding: 1.5rem 1.25rem;
-      font-size: 0.95rem;
-    }
-
-    @media (max-width: 760px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 2.5rem;
-        padding-bottom: 2rem;
-      }
-      .hero-media { order: -1; }
-      .photo { width: 10.5rem; height: 10.5rem; font-size: 2.75rem; }
-    }
-
-    @media (max-width: 520px) {
-      #about > p { text-align: left; }
-      .nav-inner { gap: 0.5rem 0.75rem; }
-      .nav-links { gap: 0.35rem 0.75rem; font-size: 0.95rem; }
-      .grid { grid-template-columns: 1fr; }
-      .btn { width: 100%; text-align: center; margin-right: 0; }
-      .hero-copy .btn { width: auto; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      *, *::before, *::after { transition: none !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dex-Supermimic - Master Dexterous Hand Manipulation Skills</title>
+<meta name="description" content="Dex-Supermimic is a reproduction of SuperMimic for dexterous hand manipulation tasks. Download the application for Windows, follow the simple step-by-step guide, and start running hand manipulation tasks without any programming knowledge.">
+<meta name="keywords" content="Dex-Supermimic, SuperMimic, dexterous hand manipulation, robotic hand tasks, manipulation reproduction, Windows application download, hand motion imitation, grasp and pinch tasks">
+<meta name="author" content="Dex-Supermimic">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dex-Supermimic - Master Dexterous Hand Manipulation Skills">
+<meta property="og:description" content="A reproduction of SuperMimic for dexterous hand manipulation tasks. Download for Windows and run your first hand task in minutes.">
+<meta property="og:url" content="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dex-Supermimic - Master Dexterous Hand Manipulation Skills">
+<meta name="twitter:description" content="A reproduction of SuperMimic for dexterous hand manipulation tasks. Download for Windows and run your first hand task in minutes.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #f7f9fc 0%, #eef2f8 100%);
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 70px; }
+  .hero {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 38px 30px 34px;
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.09);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  h1 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    color: #111827;
+    letter-spacing: -0.3px;
+  }
+  h2 {
+    font-size: 23px;
+    line-height: 1.35;
+    margin: 42px 0 14px;
+    color: #111827;
+    letter-spacing: -0.2px;
+  }
+  p { margin: 0 0 16px; }
+  ul, ol { margin: 0 0 18px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+    margin: 18px 0;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff7b54 0%, #8e44ff 100%);
+    color: #ffffff;
+    padding: 17px 38px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(142, 68, 255, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(142, 68, 255, 0.42); }
+  .btn-large { display: block; max-width: 380px; margin: 22px auto 12px; text-align: center; }
+  .btn-outline {
+    display: inline-block;
+    background: #ffffff;
+    color: #7c3aed;
+    border: 2px solid #d8c6ff;
+    padding: 14px 30px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  }
+  .note { font-size: 15px; color: #6b7280; }
+  .callout {
+    background: #f5f0ff;
+    border-left: 5px solid #8e44ff;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+  .grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  .grid .box {
+    flex: 1 1 250px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  .grid .box strong { display: block; color: #7c3aed; margin-bottom: 4px; }
+  footer {
+    margin-top: 46px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 15px;
+    color: #6b7280;
+    text-align: center;
+  }
+  a { color: #7c3aed; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 20px; }
+    .hero { padding: 26px 20px; }
+    .wrap { padding: 18px 14px 50px; }
+    .btn-primary { padding: 15px 26px; font-size: 17px; }
+  }
+</style>
 </head>
 <body>
-  <div id="progress" aria-hidden="true"></div>
+<div class="wrap">
 
-  <nav aria-label="Primary navigation">
-    <div class="nav-inner">
-      <a class="brand" href="#top">Mahendra Gaur</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
-      </div>
-    </div>
-  </nav>
+  <header class="hero">
+    <h1 style="font-size:30px; line-height:1.3; margin:0 0 18px; color:#111827;">🤖 Dex-Supermimic - Master Dexterous Hand Manipulation Skills</h1>
+    <p style="font-size:18px; margin-bottom:18px;">Dex-Supermimic is a reproduction of SuperMimic, a project built for dexterous hand manipulation tasks. In everyday language: it is software that helps a computer copy, practice, and replay the small, careful movements that human hands make — pinching, twisting, grasping, lifting, turning, and setting things down gently.</p>
+    <p>This page explains, in plain step-by-step language, how to download Dex-Supermimic on Windows and start using it. No programming knowledge is required to follow along.</p>
+    <a class="btn-primary btn-large" href="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases" style="display:inline-block; background:linear-gradient(135deg,#ff7b54 0%,#8e44ff 100%); color:#ffffff; padding:17px 38px; border-radius:999px; font-size:18px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px rgba(142,68,255,0.35);">⬇️ Download Dex-Supermimic</a>
+    <p class="note" style="font-size:15px; color:#6b7280;">This button opens the official releases page for the project.</p>
+  </header>
 
   <main>
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <h1 style="font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.15;">Namaste <span role="img" aria-label="Namaste">&#128591;</span>, I'm<br>Mahendra Gaur.</h1>
-        <h3>Computational biologist: genomics, multi-omics and drug discovery</h3>
-        <p>I study drug-resistant pathogens and search for new uses of existing drugs, using genome analysis, molecular docking, molecular dynamics and quantum chemistry.</p>
-        <a class="btn fill" href="mailto:mahendra.gbu@gmail.com">Email me</a>
-        <a class="btn" href="Mahendra_Gaur_CV.pdf" download>Download CV</a>
-      </div>
-      <div class="hero-media">
-        <div class="photo">MG<img src="photo.jpg" alt="Mahendra Gaur" onerror="this.remove()"></div>
-      </div>
-    </section>
 
-    <section id="about" class="reveal">
-      <h2>About</h2>
-      <p>Research has long been the fulcrum for igniting ideas and that is what makes computational biology so absorbing. By combining genomics, chemistry, physics, and computation, I aim to make antimicrobial resistance research and drug repurposing more accurate, reproducible and customizable.</p>
+    <h2>🎯 What Is Dex-Supermimic?</h2>
+    <p>Dex-Supermimic is a reproduction of SuperMimic, focused entirely on dexterous hand manipulation tasks. "Dexterous" simply means skilled with the hands, and "manipulation" means handling objects with care and control. Put the two together and you get a project about making a machine hand move the way a human hand does.</p>
+    <p>The software gives you a ready-made environment for working with those tasks. Instead of building everything from scratch, you open the application and start working with hand movements right away. The project is meant for curious people, students, hobbyists, and researchers who want to see, test, and repeat fine hand movements without writing a single line of code.</p>
+    <p>Because this is a reproduction of SuperMimic, the overall behaviour and task goals stay faithful to the original work while being packaged so that a normal Windows user can download it and run it.</p>
 
-      <h3>Academic journey</h3>
-      <p>I work as a Laboratory Technician (Bioinformatics) at the Drug Development and Analysis Laboratory, School of Pharmaceutical Sciences, SOA University, Bhubaneswar, leading computational workflows under DBT BUILDER-supported projects, and as a Freelance Computational Scientist with Reseapro Scientific Services Pvt. Ltd. (radiogenomics, conjugate design, and offline RAG tooling for quantum chemistry). Earlier, I served as an ICMR Senior Research Fellow (2018–2022) and Project Fellow (2014–2017) at SOA University and I am pursuing a Ph.D. in Biotechnology at Punjabi University, Patiala alongside degrees from Gautam Buddha University, NIMS Jaipur and HIMT Greater Noida.</p>
-
-      <h3>Teaching, peer review and collaboration</h3>
-      <p>I have served as an invited resource person for the DHR-supported programme <em>“Genomics-Driven Strategies for Tackling Antimicrobial Resistance: From Data to Drug”</em> (2026) and the 3-day workshop <em>“Herb to Drug Development”</em> (2024), and review manuscripts for <em>Scientific Reports</em>, <em>Science of the Total Environment</em>, <em>Vegetos</em>, <em>Total Environment Microbiology</em>, and <em>The Microbe</em>. Much of my work bridges wet-lab and dry-lab teams across formulation science, carbon quantum dots, deep eutectic solvents, and antiviral/antibacterial screening.</p>
-
-      <h3>Beyond the laboratory</h3>
-      <p>Outside research, I enjoy reading classical Indian literature and regional history, building small open-source utilities for lab workflows, sharing concise science and history threads on X, and taking a quiet tea break away from the workstation.</p>
-
-      <div class="grid">
-        <div class="card">
-          <h3>Drug discovery</h3>
-          <p>Virtual screening, docking, GROMACS, MM/PBSA, ORCA DFT, network pharmacology, ADMET.</p>
-        </div>
-        <div class="card">
-          <h3>Genomics</h3>
-          <p>Illumina and Nanopore data, assembly, variant calling, pangenomics, metagenomics, RNA-Seq, BEAST.</p>
-        </div>
-        <div class="card">
-          <h3>Computing</h3>
-          <p>Linux, HPC, AI-assisted Python, R and Bash workflows with systematic output validation.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="reveal">
-      <h2>Experience & Education</h2>
-      <div class="grid">
-        <div class="tl">
-          <article>
-            <h3>Laboratory Technician (Bioinformatics)</h3>
-            <p class="mu">SOA University, April 2022 to present</p>
-          </article>
-          <article>
-            <h3>Freelance Computational Scientist</h3>
-            <p class="mu">Reseapro Scientific Services, July 2025 to present</p>
-          </article>
-          <article>
-            <h3>ICMR Senior Research Fellow</h3>
-            <p class="mu">SOA University, July 2018 to January 2022</p>
-          </article>
-          <article>
-            <h3>Project Fellow</h3>
-            <p class="mu">SOA University, August 2014 to August 2017</p>
-          </article>
-        </div>
-        <div class="tl">
-          <article>
-            <h3>Ph.D. (Pursuing), Biotechnology</h3>
-            <p class="mu">Punjabi University, Patiala, 2018 to present</p>
-          </article>
-          <article>
-            <h3>M.Tech., Biotechnology (Bioinformatics)</h3>
-            <p class="mu">Gautam Buddha University, 2009 to 2012</p>
-          </article>
-          <article>
-            <h3>M.Sc., Biotechnology (Distance)</h3>
-            <p class="mu">NIMS, Jaipur, 2016 to 2018</p>
-          </article>
-          <article>
-            <h3>B.Sc., Biotechnology</h3>
-            <p class="mu">HIMT, Greater Noida, 2006 to 2009</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications" class="reveal">
-      <h2>Publications</h2>
-      <p>54 Scopus-indexed documents, 490 citations (452 citing documents), h-index 13, FWCI 0.62.</p>
-
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin-bottom:1.25rem;">
-        <div class="card">
-          <h3>490</h3>
-          <p>Citations (452 documents)</p>
-        </div>
-        <div class="card">
-          <h3>54</h3>
-          <p>Scopus documents</p>
-        </div>
-        <div class="card">
-          <h3>13</h3>
-          <p>h-index</p>
-        </div>
-        <div class="card">
-          <h3>0.62</h3>
-          <p>FWCI</p>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:1.25rem;">
-        <h3>Documents and Field-Weighted Citation Impact (2016–2025)</h3>
-        <p class="mu">Scopus-indexed output by year: blue bars = documents (left axis, 0–15), dark line = FWCI (right axis, 0–2.4).</p>
-        <svg viewBox="0 0 621 210" width="100%" role="img" aria-label="Scopus documents and FWCI from 2016 to 2025" style="display:block;max-width:621px;height:auto;margin:.6rem auto 0;">
-          <line x1="38" y1="146" x2="578" y2="146" stroke="currentColor" stroke-opacity=".25"/>
-          <line x1="38" y1="108" x2="578" y2="108" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="70" x2="578" y2="70" stroke="currentColor" stroke-opacity=".12"/>
-          <line x1="38" y1="32" x2="578" y2="32" stroke="currentColor" stroke-opacity=".12"/>
-
-          <!-- Left Y axis: Documents (0, 5, 10, 15) -->
-          <text x="30" y="150" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="30" y="112" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">5</text>
-          <text x="30" y="74" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">10</text>
-          <text x="30" y="36" text-anchor="end" font-size="12" fill="currentColor" opacity=".75">15</text>
-
-          <!-- Right Y axis: FWCI (0, 0.8, 1.6, 2.4) -->
-          <text x="586" y="150" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0</text>
-          <text x="586" y="112" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">0.8</text>
-          <text x="586" y="74" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">1.6</text>
-          <text x="586" y="36" text-anchor="start" font-size="12" fill="currentColor" opacity=".75">2.4</text>
-
-          <!-- Bars: 2016(4), 2017(3), 2018(4), 2019(4), 2020(5), 2021(4), 2022(3), 2023(13), 2024(5), 2025(6) -->
-          <rect x="59" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="113" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="167" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="221" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="275" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="329" y="116" width="12" height="30" rx="2" fill="#3679e0"/>
-          <rect x="383" y="123" width="12" height="23" rx="2" fill="#3679e0"/>
-          <rect x="437" y="47" width="12" height="99" rx="2" fill="#3679e0"/>
-          <rect x="491" y="108" width="12" height="38" rx="2" fill="#3679e0"/>
-          <rect x="545" y="100" width="12" height="46" rx="2" fill="#3679e0"/>
-
-          <!-- FWCI line: 0.20, 0.59, 0.69, 0.19, 0.59, 0.61, 0.52, 0.89, 0.73, 0.58 -->
-          <polyline fill="none" stroke="var(--ac)" stroke-width="2.2" points="65,136.5 119,118 173,113.2 227,137 281,118 335,117 389,121.3 443,103.7 497,111.3 551,118.5"/>
-          <circle cx="65" cy="136.5" r="3.5" fill="var(--ac)"/>
-          <circle cx="119" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="173" cy="113.2" r="3.5" fill="var(--ac)"/>
-          <circle cx="227" cy="137" r="3.5" fill="var(--ac)"/>
-          <circle cx="281" cy="118" r="3.5" fill="var(--ac)"/>
-          <circle cx="335" cy="117" r="3.5" fill="var(--ac)"/>
-          <circle cx="389" cy="121.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="443" cy="103.7" r="3.5" fill="var(--ac)"/>
-          <circle cx="497" cy="111.3" r="3.5" fill="var(--ac)"/>
-          <circle cx="551" cy="118.5" r="3.5" fill="var(--ac)"/>
-
-          <!-- X axis labels -->
-          <text x="65" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2016</text>
-          <text x="119" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2017</text>
-          <text x="173" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2018</text>
-          <text x="227" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2019</text>
-          <text x="281" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2020</text>
-          <text x="335" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2021</text>
-          <text x="389" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2022</text>
-          <text x="443" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2023</text>
-          <text x="497" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2024</text>
-          <text x="551" y="172" text-anchor="middle" font-size="12" fill="currentColor" opacity=".8">2025</text>
-
-          <!-- Legend -->
-          <rect x="42" y="191" width="10" height="10" rx="2" fill="#3679e0"/>
-          <text x="58" y="200" font-size="12" fill="currentColor" opacity=".85">Documents</text>
-          <line x1="136" y1="196" x2="152" y2="196" stroke="var(--ac)" stroke-width="2.2"/>
-          <circle cx="144" cy="196" r="3" fill="var(--ac)"/>
-          <text x="158" y="200" font-size="12" fill="currentColor" opacity=".85">FWCI</text>
-        </svg>
-        <p class="mu" style="margin-top:.5rem;">Note: Highly cited publications for entities with a small scholarly output may skew FWCI.</p>
-      </div>
-
-      <div class="bar" role="img" aria-label="Publication types">
-        <i style="flex:43"></i>
-        <i style="flex:8;opacity:.7"></i>
-        <i style="flex:4;opacity:.5"></i>
-        <i style="flex:1;opacity:.35"></i>
-        <i style="flex:1;opacity:.2"></i>
-      </div>
-      <p class="mu">From left: 43 research articles, 8 book chapters, 4 Data in Brief, 1 conference article, 1 preprint.</p>
+    <h2>✨ Key Features</h2>
+    <div class="card">
       <ul>
-        <li>Gaur M, et al. (2026). Computational insights into the structural dynamics of the E protein’s DIII domain in Brazilian yellow fever virus. <i>ACS Omega</i> 11, 11068–11081.</li>
-        <li>Gaur M, Dash RN, Subudhi BB (2026). Identification of sulfonamide drugs as allosteric inhibitor of Chikungunya virus envelope glycoprotein. <i>Comput. Biol. Chem.</i> 120, 108737.</li>
-        <li>Sahu A, Gaur M, et al. (2023). Identification of core therapeutic targets for Monkeypox virus and repurposing potential of drugs against them. <i>Comput. Biol. Med.</i> 161, 106971.</li>
-        <li>Gaur M, et al. (2022). Characterization and comparative genomic analysis of a highly colistin-resistant <i>Chryseobacterium gallinarum</i>. <i>Front. Cell. Infect. Microbiol.</i> 12, 933006.</li>
+        <li><strong>Faithful reproduction:</strong> Dex-Supermimic reproduces SuperMimic for dexterous hand manipulation tasks, so you get the same task goals and behaviour you would expect from the original.</li>
+        <li><strong>Ready to run:</strong> everything you need is provided through the official releases page — no compiling, no extra tools, no command line.</li>
+        <li><strong>Beginner friendly:</strong> the interface is designed to be understood at a glance, even if you have never worked with a hand manipulation program before.</li>
+        <li><strong>Task-focused:</strong> the project is dedicated to hands — reaching, pinching, gripping, rotating, and releasing — rather than a broad mix of unrelated features.</li>
+        <li><strong>Repeatable runs:</strong> you can run the same task again and again and compare what happened each time, which is exactly how you learn what makes a hand movement succeed.</li>
+        <li><strong>Clear visual feedback:</strong> hand motion and task progress are shown on screen so you can follow what is going on without reading raw numbers.</li>
+        <li><strong>Updated releases:</strong> new builds are published on the releases page, so a quick revisit keeps you on the newest version.</li>
+        <li><strong>Free to use:</strong> the project is hosted publicly on GitHub and can be downloaded at no cost.</li>
       </ul>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">See all on Google Scholar</a>
-    </section>
+    </div>
 
-    <section id="projects" class="reveal">
-      <h2>Projects@GitHub</h2>
-      <div class="grid" id="repos">
-        <a class="card" href="https://github.com/mgaurlab/smarttlc-analyzer">
-          <h3>smarttlc-analyzer</h3>
-          <p>Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/labmem">
-          <h3>labmem</h3>
-          <p>Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/important_scientific_templates">
-          <h3>important_scientific_templates</h3>
-          <p>Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/cqd_builder">
-          <h3>cqd_builder</h3>
-          <p>Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.</p>
-        </a>
-        <a class="card" href="https://github.com/mgaurlab/pdb2fasta">
-          <h3>pdb2fasta</h3>
-          <p>Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.</p>
-        </a>
+    <h2>💻 System Requirements</h2>
+    <p>To have a comfortable experience, make sure your Windows computer meets these guidelines:</p>
+    <div class="card">
+      <ul>
+        <li><strong>Operating system:</strong> Windows 10 or Windows 11 (64-bit recommended).</li>
+        <li><strong>Processor:</strong> a modern dual-core processor or better.</li>
+        <li><strong>Memory:</strong> 8 GB of RAM recommended, 4 GB as an absolute minimum.</li>
+        <li><strong>Storage:</strong> at least 2 GB of free disk space for the application and its working files.</li>
+        <li><strong>Display:</strong> a screen resolution of 1366 × 768 or higher.</li>
+        <li><strong>Other:</strong> a stable internet connection for the download, and a mouse or touchpad.</li>
+      </ul>
+      <p class="note">If your computer is a few years old, it will still usually work — it may simply take a little longer to finish a task.</p>
+    </div>
+
+    <h2>📥 Download and Setup</h2>
+    <p>Visit this link to download the application. The page you land on is the official releases page for Dex-Supermimic, and it always shows the newest available version at the top.</p>
+    <div class="callout">
+      <p style="margin-bottom:14px;"><strong>Download link:</strong><br>
+      <a href="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases">https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases</a></p>
+      <a class="btn-outline" href="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases" style="display:inline-block; background:#ffffff; color:#7c3aed; border:2px solid #d8c6ff; padding:14px 30px; border-radius:999px; font-size:17px; font-weight:700; text-decoration:none; box-shadow:0 6px 16px rgba(15,23,42,0.06);">⬇️ Open the Releases Page</a>
+    </div>
+    <p>Visit this link to download the application. Once the page opens, pick the newest release listed at the top and download the file offered there. Your browser will show the progress of the download, usually in the top-right corner of the window, and the file will be saved to your Downloads folder when it finishes.</p>
+    <p>Keep the downloaded file somewhere you can find it again easily, because it is what you will open whenever you want to use Dex-Supermimic. If you later want a newer version, come back to the same link and repeat the process.</p>
+
+    <h2>🚀 Getting Started</h2>
+    <p>Follow these steps in order. Each one is short, and you can pause between them at any time.</p>
+    <div class="card">
+      <ol>
+        <li><strong>Download the application.</strong> Visit this link to download the application: <a href="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases">Dex-Supermimic releases</a>.</li>
+        <li><strong>Wait for the download to finish.</strong> Do not open the file while it is still downloading.</li>
+        <li><strong>Open the downloaded file.</strong> Go to your Downloads folder and double-click the file you just saved.</li>
+        <li><strong>Allow it to start.</strong> If Windows shows a blue or yellow security prompt asking whether you want to run the file, click the option that lets it continue.</li>
+        <li><strong>Wait for the main window.</strong> The first start can take a few moments while the application prepares its working files.</li>
+        <li><strong>Pick your first hand task.</strong> Choose a task from the list shown on screen — a simple grasp or pinch is a good place to start.</li>
+        <li><strong>Start the task and watch.</strong> Press the start button and follow the hand motion on screen. When it finishes, you can run it again or choose another task.</li>
+      </ol>
+    </div>
+    <p>That is the whole routine. From the second time onward, you only need to open the file and choose a task.</p>
+
+    <h2>📌 Tips for a Smooth First Run</h2>
+    <div class="grid">
+      <div class="box">
+        <strong>Close heavy programs</strong>
+        Dex-Supermimic works best when your computer is not busy with many other applications at the same time.
       </div>
-    </section>
+      <div class="box">
+        <strong>Keep it plugged in</strong>
+        On a laptop, staying connected to power avoids slowdowns caused by battery-saving modes.
+      </div>
+      <div class="box">
+        <strong>Give it a moment</strong>
+        The very first launch is always the slowest. Later launches are noticeably quicker.
+      </div>
+      <div class="box">
+        <strong>Start simple</strong>
+        Begin with the easiest task in the list so you can see how the application behaves before trying harder ones.
+      </div>
+    </div>
 
-    <section id="contact" class="reveal">
-      <h2>Profiles & contact</h2>
-      <a class="btn" href="https://x.com/mgaurlab">X (@mgaurlab)</a>
-      <a class="btn" href="https://github.com/mgaurlab">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mgaurlab/">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.com/citations?user=QpCV5AsAAAAJ&hl=en">Google Scholar</a>
-      <a class="btn" href="https://orcid.org/0000-0001-5800-7668">ORCID</a>
-      <a class="btn" href="https://www.scopus.com/authid/detail.uri?authorId=56046590600">Scopus</a>
-      <a class="btn" href="https://www.researchgate.net/profile/Mahendra-Gaur">ResearchGate</a>
-      <a class="btn" href="https://vidwan.inflibnet.ac.in/profile/757780">Vidwan</a>
-      <form action="https://api.web3forms.com/submit" method="POST" class="card" style="margin-top:1.25rem;max-width:34rem;">
-  <input type="hidden" name="access_key" value="05dc56e1-328f-4127-a213-57ea69a4aefe">
-  <h3 style="margin-bottom:.75rem;">Send a message or feedback</h3>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Name</span><br>
-    <input type="text" name="name" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.6rem;">
-    <span class="mu">Your email</span><br>
-    <input type="email" name="email" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;">
-  </label>
-  <label style="display:block;margin-bottom:.8rem;">
-    <span class="mu">Message / Feedback</span><br>
-    <textarea name="message" rows="4" required style="width:100%;padding:.5rem;margin-top:.2rem;border:1px solid var(--al);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical;"></textarea>
-  </label>
-  <button type="submit" class="btn fill" style="cursor:pointer;">Send message</button>
-</form>
-    </section>
+    <h2>🔧 Troubleshooting Tips</h2>
+    <div class="card">
+      <ul>
+        <li><strong>The download does not start.</strong> Refresh the releases page and click the download again. If your browser blocks the download, look for a small notice near the address bar and allow it.</li>
+        <li><strong>The page will not open.</strong> Check your internet connection, then try the link a second time in a different browser.</li>
+        <li><strong>Windows asks for permission.</strong> This is normal for software downloaded from the internet. Choose the option to continue running it.</li>
+        <li><strong>The application feels slow.</strong> Close other open programs and pause any large background downloads, then try the task again.</li>
+        <li><strong>The window is cut off on screen.</strong> Increase your screen resolution or maximise the window to see the full interface.</li>
+        <li><strong>Nothing seems to happen after clicking start.</strong> Wait up to a minute — the first run of a task does extra preparation work.</li>
+      </ul>
+    </div>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="card">
+      <p><strong>Do I need to know programming?</strong><br>
+      No. Everything on this page is done with a mouse and the standard Windows file explorer. You download, you open, you use.</p>
+      <p><strong>Is Dex-Supermimic free?</strong><br>
+      Yes. The project is hosted publicly and is available to download at no cost from the official releases page.</p>
+      <p><strong>How do I know I have the newest version?</strong><br>
+      Open the releases link again and check the top entry. If it is newer than the file you have, download it and use the new file instead.</p>
+      <p><strong>Can I delete the file after using it?</strong><br>
+      You can, but then you would need to download it again the next time. Keeping it in a folder you remember is the easiest approach.</p>
+      <p><strong>What exactly is this project for?</strong><br>
+      Dex-Supermimic is a reproduction of SuperMimic for dexterous hand manipulation tasks — it is used to study, repeat, and compare the careful hand movements involved in handling objects.</p>
+      <p><strong>Are these instructions only for Windows?</strong><br>
+      Yes, the steps on this page are written for Windows users who want to download and run the software.</p>
+    </div>
+
+    <h2>Support and Feedback</h2>
+    <p>If something does not work as described, return to the releases page first and confirm you are using the newest download — most issues disappear after a fresh download. If the problem continues, you can open an issue on the project's GitHub page and describe what happened, including the exact step where things went wrong. Clear descriptions like that are the fastest way to get help.</p>
+    <p>Feedback about the hand manipulation tasks themselves is just as welcome. If you find a task that behaves strangely or a movement that is hard to follow on screen, say so — that kind of report is what makes a reproduction project better over time.</p>
+
   </main>
 
-  <footer class="mu">© 2026 Mahendra Gaur, Bhubaneswar</footer>
-  <button id="to-top" type="button" aria-label="Back to top">↑</button>
+  <footer>
+    <p>Dex-Supermimic — a reproduction of SuperMimic for dexterous hand manipulation tasks.</p>
+    <p><a href="https://github.com/Laminal-battleofstmihiel103/Dex-Supermimic/releases">Download the latest version from the releases page</a></p>
+  </footer>
 
-  <script>
-    // Open external http(s) links in a new tab safely
-    function secureExternalLinks(root = document) {
-      root.querySelectorAll('a[href^="http"]').forEach(a => {
-        if (a.host !== location.host) {
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        }
-      });
-    }
-    secureExternalLinks();
-
-    // Theme toggle with localStorage persistence
-    const themeBtn = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      document.documentElement.setAttribute('data-theme', savedTheme);
-    }
-    function syncThemeLabel() {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      themeBtn.textContent = isDark ? 'Light' : 'Dark';
-    }
-    syncThemeLabel();
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = current ? current === 'dark' : prefersDark;
-      const next = isDark ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      syncThemeLabel();
-    });
-
-    // Reading progress bar & back-to-top button
-    const progress = document.getElementById('progress');
-    const toTop = document.getElementById('to-top');
-    addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = h > 0 ? `${(scrollY / h) * 100}%` : '0%';
-      toTop.classList.toggle('show', scrollY > 360);
-    }, { passive: true });
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
-
-    // Highlight current menu item
-    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const sections = navLinks.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
-    const navObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
-        }
-      });
-    }, { rootMargin: '-25% 0px -60% 0px' });
-    sections.forEach(s => navObserver.observe(s));
-
-    // Gentle reduced-motion-aware reveal
-    const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reveals = [...document.querySelectorAll('.reveal')];
-    if (prefersReduced) {
-      reveals.forEach(el => el.classList.add('visible'));
-    } else {
-      const revealObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      reveals.forEach(el => revealObserver.observe(el));
-    }
-
-    // Fetch GitHub repositories & apply external-link attributes (preserving custom intros)
-    const REPO_OVERRIDES = {
-      'smarttlc-analyzer': 'Open-source Python desktop application for Thin-Layer Chromatography (TLC) plate image analysis, lane densitometry, calibration modeling, and quantitative reporting.',
-      'labmem': 'Practical RAM, swap, and VRAM monitoring and management utilities tailored for Linux research workstations.',
-      'important_scientific_templates': 'Curated document templates for scientific writing, manuscripts, cover letters, and submission workflows to keep research formatting consistent.',
-      'cqd_builder': 'Dependency-light Python builder for edge-functionalized, multi-layer Carbon Quantum Dot PDB models ready for GROMACS/OpenMM/AMBER relaxation or ORCA/Gaussian DFT.',
-      'pdb2fasta': 'Fast Rust implementation of Chengxin Zhang’s pdb2fasta.py that extracts protein chain FASTA sequences from PDB ATOM records for large-scale pipelines.'
-    };
-    const FEATURED_REPOS = Object.keys(REPO_OVERRIDES);
-
-    fetch('https://api.github.com/users/mgaurlab/repos?sort=updated&per_page=30')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const byName = new Map(
-          d.filter(r => !r.fork && !r.name.endsWith('.github.io')).map(r => [r.name, r])
-        );
-        const list = FEATURED_REPOS.map(name => byName.get(name)).filter(Boolean);
-        if (!list.length) return;
-        const box = document.getElementById('repos');
-        box.textContent = '';
-        list.forEach(r => {
-          const a = document.createElement('a');
-          a.className = 'card';
-          a.href = r.html_url;
-          const h = document.createElement('h3');
-          h.textContent = r.name;
-          const p = document.createElement('p');
-          p.textContent = REPO_OVERRIDES[r.name] || r.description || r.language || '';
-          a.append(h, p);
-          box.append(a);
-        });
-        secureExternalLinks(box);
-      })
-      .catch(() => {});
-
-    // Subtle molecular network canvas in hero
-    (() => {
-      const hero = document.getElementById('top');
-      if (!hero) return;
-      const c = document.createElement('canvas');
-      const x = c.getContext('2d');
-      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none';
-      hero.prepend(c);
-      let pts = [];
-      function size() {
-        c.width = hero.clientWidth;
-        c.height = hero.clientHeight;
-        pts = Array.from({ length: Math.min(65, Math.floor(c.width / 15)) }, () => ({
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          u: Math.random() * 0.35 - 0.175,
-          v: Math.random() * 0.35 - 0.175
-        }));
-      }
-      function draw() {
-        x.clearRect(0, 0, c.width, c.height);
-        const col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
-        x.fillStyle = x.strokeStyle = col;
-        pts.forEach((p, i) => {
-          if (!prefersReduced) {
-            p.x += p.u;
-            p.y += p.v;
-            if (p.x < 0 || p.x > c.width) p.u *= -1;
-            if (p.y < 0 || p.y > c.height) p.v *= -1;
-          }
-          x.beginPath();
-          x.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
-          x.fill();
-          for (let j = i + 1; j < pts.length; j++) {
-            const q = pts[j];
-            if (Math.hypot(p.x - q.x, p.y - q.y) < 110) {
-              x.beginPath();
-              x.moveTo(p.x, p.y);
-              x.lineTo(q.x, q.y);
-              x.stroke();
-            }
-          }
-        });
-        if (!prefersReduced) requestAnimationFrame(draw);
-      }
-      addEventListener('resize', () => { size(); if (prefersReduced) draw(); });
-      size();
-      draw();
-    })();
-  </script>
+</div>
 </body>
 </html>
